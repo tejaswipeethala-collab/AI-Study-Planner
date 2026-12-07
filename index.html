@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Study Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span> StudyPilot</a>
+    <span class="tagline">Your smart study companion</span>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL STUDY SPACE</p>
+        <h1>Plan smarter. Learn better.</h1>
+        <p class="muted">Turn your goals into a study plan you can actually follow.</p>
+      </div>
+      <div class="welcome-icon" aria-hidden="true">📚</div>
+    </section>
+
+    <section class="stats" aria-label="Study statistics">
+      <article class="stat-card"><span class="stat-icon purple">▤</span><div><p>Total tasks</p><strong id="totalTasks">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon green">✓</span><div><p>Completed</p><strong id="completedTasks">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon orange">◷</span><div><p>Study hours planned</p><strong id="studyHours">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon blue">％</span><div><p>Progress</p><strong id="progress">0%</strong></div></article>
+    </section>
+
+    <div class="main-grid">
+      <section class="panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">BUILD YOUR ROUTINE</p><h2>Study plan generator</h2></div>
+          <span class="sparkle">✦ Smart planner</span>
+        </div>
+        <form id="plannerForm">
+          <label for="subject">Subject</label>
+          <input id="subject" type="text" placeholder="e.g. Operating Systems" required maxlength="50">
+          <label for="topics">Topics to study</label>
+          <textarea id="topics" rows="4" placeholder="Enter topics separated by commas&#10;e.g. Process Management, CPU Scheduling, Deadlocks" required></textarea>
+          <div class="form-row">
+            <div><label for="examDate">Exam date</label><input id="examDate" type="date" required></div>
+            <div><label for="hoursPerDay">Hours per day</label><input id="hoursPerDay" type="number" min="1" max="12" value="2" required></div>
+          </div>
+          <button class="primary-btn" type="submit">✦ Generate my study plan</button>
+        </form>
+        <p class="hint">Tip: Add a few topics at a time to create a manageable plan.</p>
+      </section>
+
+      <section class="panel progress-panel">
+        <div class="section-heading"><div><p class="eyebrow">KEEP GOING</p><h2>Your progress</h2></div><span class="target-icon">🎯</span></div>
+        <div class="progress-ring" id="progressRing"><div><strong id="ringValue">0%</strong><span>completed</span></div></div>
+        <p class="progress-message" id="progressMessage">Your study journey starts here.</p>
+        <div class="legend"><span><i class="dot done"></i> Completed</span><span><i class="dot pending"></i> Remaining</span></div>
+      </section>
+    </div>
+
+    <section class="panel tasks-panel">
+      <div class="section-heading tasks-heading">
+        <div><p class="eyebrow">YOUR DAILY ROUTINE</p><h2>Study tasks</h2></div>
+        <button id="clearCompleted" class="secondary-btn" type="button">Clear completed</button>
+      </div>
+      <div id="taskList" class="task-list">
+        <div class="empty-state"><span>📝</span><h3>No study tasks yet</h3><p>Generate a plan above and your tasks will appear here.</p></div>
+      </div>
+    </section>
+    <footer>Made for focused learning <span>✦</span> StudyPilot</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
